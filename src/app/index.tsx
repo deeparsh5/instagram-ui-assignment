@@ -1,98 +1,219 @@
-import * as Device from 'expo-device';
-import { Platform, StyleSheet } from 'react-native';
-import { SafeAreaView } from 'react-native-safe-area-context';
-
-import { AnimatedIcon } from '@/components/animated-icon';
-import { HintRow } from '@/components/hint-row';
-import { ThemedText } from '@/components/themed-text';
-import { ThemedView } from '@/components/themed-view';
-import { WebBadge } from '@/components/web-badge';
-import { BottomTabInset, MaxContentWidth, Spacing } from '@/constants/theme';
-
-function getDevMenuHint() {
-  if (Platform.OS === 'web') {
-    return <ThemedText type="small">use browser devtools</ThemedText>;
-  }
-  if (Device.isDevice) {
-    return (
-      <ThemedText type="small">
-        shake device or press <ThemedText type="code">m</ThemedText> in terminal
-      </ThemedText>
-    );
-  }
-  const shortcut = Platform.OS === 'android' ? 'cmd+m (or ctrl+m)' : 'cmd+d';
-  return (
-    <ThemedText type="small">
-      press <ThemedText type="code">{shortcut}</ThemedText>
-    </ThemedText>
-  );
-}
+import React from "react";
+import {
+  View,
+  Text,
+  StyleSheet,
+  Image,
+  ScrollView,
+  Button,
+  Alert,
+} from "react-native";
 
 export default function HomeScreen() {
   return (
-    <ThemedView style={styles.container}>
-      <SafeAreaView style={styles.safeArea}>
-        <ThemedView style={styles.heroSection}>
-          <AnimatedIcon />
-          <ThemedText type="title" style={styles.title}>
-            Welcome to&nbsp;Expo
-          </ThemedText>
-        </ThemedView>
+    <ScrollView style={styles.container}>
+      {/* Header */}
+      <View style={styles.header}>
+        <Text style={styles.username}>arshjatt_</Text>
+      </View>
 
-        <ThemedText type="code" style={styles.code}>
-          get started
-        </ThemedText>
+      {/* Profile Section */}
+      <View style={styles.profileSection}>
+        <Image
+  source={require("../../assets/images/profile.jpg")}
+  style={styles.profileImage}
+/>
 
-        <ThemedView type="backgroundElement" style={styles.stepContainer}>
-          <HintRow
-            title="Try editing"
-            hint={<ThemedText type="code">src/app/index.tsx</ThemedText>}
+        <View style={styles.statsContainer}>
+          <View style={styles.statBox}>
+            <Text style={styles.statNumber}>39</Text>
+            <Text style={styles.statText}>posts</Text>
+          </View>
+
+          <View style={styles.statBox}>
+            <Text style={styles.statNumber}>900</Text>
+            <Text style={styles.statText}>followers</Text>
+          </View>
+
+          <View style={styles.statBox}>
+            <Text style={styles.statNumber}>372</Text>
+            <Text style={styles.statText}>following</Text>
+          </View>
+        </View>
+      </View>
+
+      {/* Bio */}
+      <View style={styles.bioContainer}>
+        <Text style={styles.bioText}>ਨਿਰਉ ਨਿਰਵੈਰ🙏</Text>
+      </View>
+
+      {/* Buttons */}
+      <View style={styles.buttonRow}>
+        <View style={styles.fakeButton}>
+          <Text style={styles.buttonText}>Edit profile</Text>
+        </View>
+
+        <View style={styles.fakeButton}>
+          <Text style={styles.buttonText}>Share profile</Text>
+        </View>
+      </View>
+
+      {/* Story Highlights */}
+      <ScrollView
+        horizontal
+        showsHorizontalScrollIndicator={false}
+        style={styles.storyContainer}
+      >
+        {[1, 2, 3, 4, 5].map((item) => (
+          <View key={item} style={styles.storyItem}>
+            <Image
+              source={{
+                uri: `https://picsum.photos/20${item}`,
+              }}
+              style={styles.storyImage}
+            />
+          </View>
+        ))}
+      </ScrollView>
+
+      {/* Post Grid */}
+      <View style={styles.grid}>
+        {[1, 2, 3, 4, 5, 6].map((item) => (
+          <Image
+            key={item}
+            source={{
+              uri: `https://picsum.photos/40${item}`,
+            }}
+            style={styles.postImage}
           />
-          <HintRow title="Dev tools" hint={getDevMenuHint()} />
-          <HintRow
-            title="Fresh start"
-            hint={<ThemedText type="code">npm run reset-project</ThemedText>}
-          />
-        </ThemedView>
+        ))}
+      </View>
 
-        {Platform.OS === 'web' && <WebBadge />}
-      </SafeAreaView>
-    </ThemedView>
+      {/* Required Assignment Button */}
+      <View style={styles.alertButton}>
+        <Button
+          title="Alert"
+          onPress={() => Alert.alert("Alert Button pressed")}
+        />
+      </View>
+    </ScrollView>
   );
 }
 
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    justifyContent: 'center',
-    flexDirection: 'row',
+    backgroundColor: "#000",
   },
-  safeArea: {
+
+  header: {
+    paddingTop: 60,
+    paddingHorizontal: 20,
+    paddingBottom: 20,
+  },
+
+  username: {
+    color: "white",
+    fontSize: 30,
+    fontWeight: "bold",
+  },
+
+  profileSection: {
+    flexDirection: "row",
+    paddingHorizontal: 20,
+    alignItems: "center",
+  },
+
+  profileImage: {
+    width: 90,
+    height: 90,
+    borderRadius: 45,
+    borderWidth: 2,
+    borderColor: "#666",
+  },
+
+  statsContainer: {
+    flexDirection: "row",
     flex: 1,
-    paddingHorizontal: Spacing.four,
-    alignItems: 'center',
-    gap: Spacing.three,
-    paddingBottom: BottomTabInset + Spacing.three,
-    maxWidth: MaxContentWidth,
+    justifyContent: "space-around",
+    marginLeft: 15,
   },
-  heroSection: {
-    alignItems: 'center',
-    justifyContent: 'center',
-    flex: 1,
-    paddingHorizontal: Spacing.four,
-    gap: Spacing.four,
+
+  statBox: {
+    alignItems: "center",
   },
-  title: {
-    textAlign: 'center',
+
+  statNumber: {
+    color: "white",
+    fontSize: 28,
+    fontWeight: "bold",
   },
-  code: {
-    textTransform: 'uppercase',
+
+  statText: {
+    color: "white",
+    fontSize: 16,
   },
-  stepContainer: {
-    gap: Spacing.three,
-    alignSelf: 'stretch',
-    paddingHorizontal: Spacing.three,
-    paddingVertical: Spacing.four,
-    borderRadius: Spacing.four,
+
+  bioContainer: {
+    paddingHorizontal: 20,
+    marginTop: 15,
+  },
+
+  bioText: {
+    color: "white",
+    fontSize: 24,
+    fontWeight: "bold",
+  },
+
+  buttonRow: {
+    flexDirection: "row",
+    justifyContent: "space-between",
+    marginTop: 20,
+    paddingHorizontal: 20,
+  },
+
+  fakeButton: {
+    backgroundColor: "#2c2c2c",
+    paddingVertical: 12,
+    paddingHorizontal: 30,
+    borderRadius: 10,
+  },
+
+  buttonText: {
+    color: "white",
+    fontWeight: "bold",
+  },
+
+  storyContainer: {
+    marginTop: 25,
+    paddingLeft: 20,
+  },
+
+  storyItem: {
+    marginRight: 15,
+  },
+
+  storyImage: {
+    width: 75,
+    height: 75,
+    borderRadius: 40,
+    borderWidth: 2,
+    borderColor: "#555",
+  },
+
+  grid: {
+    flexDirection: "row",
+    flexWrap: "wrap",
+    marginTop: 25,
+  },
+
+  postImage: {
+    width: "33.3%",
+    height: 180,
+  },
+
+  alertButton: {
+    margin: 20,
+    marginBottom: 40,
   },
 });
